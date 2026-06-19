@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRUST - Fresh Bakes Bold Brews</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f0f2f5;
+            color: #0f172a;
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: #1a53ff;
+            color: white;
+            padding: 24px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(26,83,255,0.25);
+        }
+        .logo-lockup {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .est-text { font-size: 14px; font-weight: 600; letter-spacing: 2px; opacity: 0.9; text-transform: uppercase; }
+        .logo-main { font-size: 42px; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+        .year-text { font-size: 14px; font-weight: 600; letter-spacing: 2px; opacity: 0.9; }
+        .tagline { font-size: 15px; font-weight: 500; opacity: 0.95; letter-spacing: 0.5px; }
+        
+        .back-btn {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-btn.visible { display: flex; }
+        
+        /* Navigation */
+        .nav-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #cbd5e1;
+            transition: all 0.3s;
+        }
+        .dot.active { background: #1a53ff; width: 28px; border-radius: 4px; }
+        
+        /* Screens */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease;
+            padding: 20px;
+            min-height: calc(100vh - 180px);
+        }
+        .screen.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        .section-subtitle {
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+        
+        /* Category Cards */
+        .category-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .category-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,83,255,0.12); }
+        .category-card:active { transform: scale(0.98); }
+        .category-card.active-cat { border-color: #1a53ff; background: #eff6ff; }
+        .cat-icon { font-size: 44px; margin-bottom: 12px; }
+        .cat-name { font-size: 16px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.3px; }
+        .cat-count { font-size: 13px; color: #64748b; font-weight: 500; }
+        
+        /* Menu Items */
+        .menu-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .menu-header-icon {
+            width: 48px; height: 48px;
+            background: #eff6ff;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .menu-header-text h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+        .menu-header-text p { font-size: 13px; color: #64748b; font-weight: 500; margin-top: 2px; }
+        
+        .menu-item {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            align-items: center;
+            border: 1px solid #f1f5f9;
+        }
+        .item-icon {
+            width: 64px; height: 64px;
+            background: #eff6ff;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            flex-shrink: 0;
+        }
+        .item-info { flex: 1; }
+        .item-name { font-weight: 700; font-size: 16px; margin-bottom: 4px; letter-spacing: -0.3px; }
+        .item-desc { font-size: 13px; color: #64748b; margin-bottom: 10px; line-height: 1.4; }
+        .item-price { font-weight: 800; color: #1a53ff; font-size: 17px; }
+        
+        .add-btn {
+            background: #1a53ff;
+            color: white;
+            border: none;
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-weight: 300;
+            flex-shrink: 0;
+        }
+        .add-btn:active { transform: scale(0.92); background: #1340cc; }
+        
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 4px;
+            border: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+        .qty-btn {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            border: none;
+            background: white;
+            color: #1a53ff;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .qty-num { font-weight: 700; min-width: 24px; text-align: center; font-size: 15px; }
+        
+        /* Cart Bar */
+        .cart-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: white;
+            padding: 16px 20px;
+            box-shadow: 0 -4px 24px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 480px;
+            margin: 0 auto;
+            z-index: 50;
+            border-top: 1px solid #f1f5f9;
+        }
+        .cart-info { flex: 1; }
+        .cart-count { font-size: 13px; color: #64748b; font-weight: 500; }
+        .cart-total { font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
+        .primary-btn {
+            background: #1a53ff;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: -0.3px;
+        }
+        .primary-btn:hover { background: #1340cc; }
+        .primary-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+        .primary-btn.full { width: 100%; margin-top: 20px; padding: 16px; font-size: 17px; }
+        .primary-btn.outline {
+            background: white;
+            color: #1a53ff;
+            border: 2px solid #1a53ff;
+        }
+        
+        /* Order Summary */
+        .summary-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #f1f5f9;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f8fafc;
+            font-size: 15px;
+            color: #475569;
+        }
+        .summary-row:last-child { 
+            border-bottom: none; 
+            font-weight: 800; 
+            font-size: 19px; 
+            color: #0f172a;
+            margin-top: 4px;
+        }
+        
+        .eta-box {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .eta-label { 
+            font-size: 12px; 
+            color: #1a53ff; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            font-weight: 700;
+        }
+        .eta-time { 
+            font-size: 32px; 
+            font-weight: 900; 
+            color: #1a53ff; 
+            margin-top: 6px; 
+            letter-spacing: -1px;
+        }
+        
+        /* Driving Screen */
+        .map-container {
+            background: #e0e7ff;
+            border-radius: 20px;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid #dbeafe;
+        }
+        .road {
+            position: absolute;
+            top: 50%; left: 0; right: 0;
+            height: 44px;
+            background: #475569;
+            transform: translateY(-50%);
+        }
+        .road-line {
+            position: absolute;
+            top: 50%; left: 0; right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, white 0px, white 20px, transparent 20px, transparent 40px);
+            transform: translateY(-50%);
+        }
+        .car {
+            position: absolute;
+            top: 50%; left: 20px;
+            transform: translateY(-50%);
+            font-size: 44px;
+            transition: left 0.5s linear;
+            z-index: 10;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        .destination {
+            position: absolute;
+            top: 50%; right: 30px;
+            transform: translateY(-50%);
+            font-size: 44px;
+            z-index: 10;
+        }
+        .map-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 25% 35%, #a8d5a2 0%, transparent 45%),
+                radial-gradient(circle at 75% 65%, #a8d5a2 0%, transparent 45%);
+            opacity: 0.6;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #1a53ff;
+            width: 0%;
+            transition: width 0.5s linear;
+            border-radius: 5px;
+        }
+        
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff7ed;
+            color: #c2410c;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            border: 1px solid #ffedd5;
+        }
+        .pulse {
+            width: 8px; height: 8px;
+            background: #c2410c;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        /* Arrival Screen */
+        .arrival-hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #f1f5f9;
+        }
+        .arrival-hero h2 { font-size: 26px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .arrival-hero p { color: #64748b; font-size: 15px; font-weight: 500; }
+        
+        .spot-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .spot {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .spot.selected {
+            border-color: #1a53ff;
+            background: #eff6ff;
+            box-shadow: 0 0 0 4px rgba(26,83,255,0.1);
+        }
+        .spot-num { font-size: 28px; font-weight: 900; color: #1a53ff; letter-spacing: -1px; }
+        .spot-label { font-size: 13px; color: #64748b; margin-top: 6px; font-weight: 600; }
+        
+        /* Live Status */
+        .live-status {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+            border: 1px solid #f1f5f9;
+        }
+        .status-icon {
+            width: 88px; height: 88px;
+            background: #eff6ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            margin: 0 auto 16px;
+        }
+        .status-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .status-desc { color: #64748b; font-size: 15px; margin-bottom: 24px; line-height: 1.5; font-weight: 500; }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 28px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 16px; left: 12%; right: 12%;
+            height: 3px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        .timeline-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 1;
+            flex: 1;
+        }
+        .t-dot {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s;
+            color: #94a3b8;
+        }
+        .timeline-step.done .t-dot { background: #1a53ff; color: white; }
+        .timeline-step.active .t-dot { 
+            background: #1a53ff; 
+            color: white; 
+            box-shadow: 0 0 0 5px rgba(26,83,255,0.15); 
+        }
+        .t-label { font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .timeline-step.done .t-label, .timeline-step.active .t-label { color: #0f172a; }
+        
+        .notification-toast {
+            position: fixed;
+            top: 90px; left: 20px; right: 20px;
+            background: #0f172a;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+            transform: translateY(-100px);
+            opacity: 0;
+            transition: all 0.4s;
+            z-index: 200;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+        .notification-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .brand-watermark {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="header" id="app-header">
+        <button class="back-btn" id="back-btn" onclick="goBackToCategories()">←</button>
+        <div class="logo-lockup">
+            <span class="est-text">EST</span>
+            <span class="logo-main">KRUST</span>
+            <span class="year-text">2025</span>
+        </div>
+        <div class="tagline">Fresh Bakes Bold Brews</div>
+    </div>
+
+    <div class="nav-dots">
+        <div class="dot active" id="dot-0"></div>
+        <div class="dot" id="dot-1"></div>
+        <div class="dot" id="dot-2"></div>
+        <div class="dot" id="dot-3"></div>
+        <div class="dot" id="dot-4"></div>
+        <div class="dot" id="dot-5"></div>
+    </div>
+
+    <!-- Screen 0: Categories -->
+    <div class="screen active" id="screen-0">
+        <h2 class="section-title">What are you craving?</h2>
+        <p class="section-subtitle">Pick a category to explore our menu</p>
+        
+        <div class="category-grid">
+            <div class="category-card" onclick="selectCategory('hot')">
+                <div class="cat-icon">☕</div>
+                <div class="cat-name">Hot Drinks</div>
+                <div class="cat-count">6 items</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('cold')">
+                <div class="cat-icon">🧊</div>
+                <div class="cat-name">Cold Drinks</div>
+                <div class="cat-count">5 items</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('bakes')">
+                <div class="cat-icon">🥐</div>
+                <div class="cat-name">Fresh Bakes</div>
+                <div class="cat-count">5 items</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('breakfast')">
+                <div class="cat-icon">🍳</div>
+                <div class="cat-name">Breakfast</div>
+                <div class="cat-count">4 items</div>
+            </div>
+        </div>
+        
+        <div class="brand-watermark">KRUST EST 2025</div>
+    </div>
+
+    <!-- Screen 1: Menu -->
+    <div class="screen" id="screen-1">
+        <div class="menu-header" id="menu-header">
+            <div class="menu-header-icon" id="cat-icon">☕</div>
+            <div class="menu-header-text">
+                <h2 id="cat-title">Hot Drinks</h2>
+                <p id="cat-desc">Warm up with our signature brews</p>
+            </div>
+        </div>
+        
+        <div id="menu-items-container"></div>
+        
+        <div style="height: 100px;"></div>
+        <div class="brand-watermark">KRUST EST 2025</div>
+    </div>
+
+    <!-- Screen 2: Cart & Checkout -->
+    <div class="screen" id="screen-2">
+        <h2 class="section-title">Review Order</h2>
+        
+        <div id="cart-items"></div>
+        
+        <div class="eta-box">
+            <div class="eta-label">Estimated Pickup</div>
+            <div class="eta-time">8 min</div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax</span>
+                <span id="tax">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Total</span>
+                <span id="total">$0.00</span>
+            </div>
+        </div>
+        
+        <button class="primary-btn full" onclick="placeOrder()">Place Order & Start Driving</button>
+    </div>
+
+    <!-- Screen 3: Driving -->
+    <div class="screen" id="screen-3">
+        <div class="status-pill">
+            <span class="pulse"></span>
+            Order Received — Preparing Now
+        </div>
+        
+        <h2 class="section-title" style="margin-bottom: 8px;">Head to KRUST</h2>
+        <p style="color: #64748b; margin-bottom: 20px; font-weight: 500;">We'll track your arrival automatically</p>
+        
+        <div class="map-container">
+            <div class="map-bg"></div>
+            <div class="road"></div>
+            <div class="road-line"></div>
+            <div class="car" id="car">🚗</div>
+            <div class="destination">🏪</div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="drive-progress"></div>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; font-size: 14px; color: #64748b; margin-bottom: 20px; font-weight: 600;">
+            <span>Your Location</span>
+            <span id="distance">2.4 miles away</span>
+        </div>
+        
+        <button class="primary-btn full outline" onclick="simulateArrival()">Simulate Arrival (I'm Here)</button>
+    </div>
+
+    <!-- Screen 4: Arrival & Parking -->
+    <div class="screen" id="screen-4">
+        <div class="arrival-hero">
+            <div style="font-size: 48px; margin-bottom: 12px;">📍</div>
+            <h2>Welcome to KRUST!</h2>
+            <p>Pull into any curbside spot and tap your number</p>
+        </div>
+        
+        <p style="font-weight: 700; margin-bottom: 12px; font-size: 15px; color: #0f172a;">Select your parking spot:</p>
+        <div class="spot-selector">
+            <div class="spot" onclick="selectSpot(this, 1)">
+                <div class="spot-num">1</div>
+                <div class="spot-label">Front Left</div>
+            </div>
+            <div class="spot" onclick="selectSpot(this, 2)">
+                <div class="spot-num">2</div>
+                <div class="spot-label">Front Right</div>
+            </div>
+            <div class="spot" onclick="selectSpot(this, 3)">
+                <div class="spot-num">3</div>
+                <div class="spot-label">Side A</div>
+            </div>
+            <div class="spot" onclick="selectSpot(this, 4)">
+                <div class="spot-num">4</div>
+                <div class="spot-label">Side B</div>
+            </div>
+        </div>
+        
+        <button class="primary-btn full" id="confirm-spot-btn" disabled onclick="confirmSpot()">Confirm Spot & Notify Staff</button>
+    </div>
+
+    <!-- Screen 5: Live Order Status -->
+    <div class="screen" id="screen-5">
+        <div class="live-status">
+            <div class="status-icon" id="status-icon">👀</div>
+            <div class="status-title" id="status-title">Staff Notified</div>
+            <div class="status-desc" id="status-desc">Your barista saw your arrival and is heading out with your order.</div>
+            
+            <div class="timeline">
+                <div class="timeline-step done" id="t1">
+                    <div class="t-dot">✓</div>
+                    <div class="t-label">Ordered</div>
+                </div>
+                <div class="timeline-step done" id="t2">
+                    <div class="t-dot">✓</div>
+                    <div class="t-label">Driving</div>
+                </div>
+                <div class="timeline-step active" id="t3">
+                    <div class="t-dot">3</div>
+                    <div class="t-label">Arrived</div>
+                </div>
+                <div class="timeline-step" id="t4">
+                    <div class="t-dot">4</div>
+                    <div class="t-label">Delivered</div>
+                </div>
+            </div>
+            
+            <div style="background: #f8fafc; border-radius: 14px; padding: 18px; margin-top: 16px; border: 1px solid #f1f5f9;">
+                <div style="font-size: 12px; color: #64748b; margin-bottom: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Your Spot</div>
+                <div style="font-size: 28px; font-weight: 900; color: #1a53ff; letter-spacing: -1px;" id="spot-display">Spot 1</div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 20px; background: white; border-radius: 16px; padding: 20px; border: 1px solid #f1f5f9;">
+            <div style="font-weight: 800; margin-bottom: 12px; font-size: 16px;">Order Details</div>
+            <div id="final-order-items" style="font-size: 14px; color: #64748b; line-height: 1.8; font-weight: 500;"></div>
+        </div>
+        
+        <div class="brand-watermark">KRUST EST 2025 — Fresh Bakes Bold Brews</div>
+    </div>
+
+    <!-- Cart Bar -->
+    <div class="cart-bar" id="cart-bar">
+        <div class="cart-info">
+            <div class="cart-count" id="cart-count">0 items</div>
+            <div class="cart-total" id="cart-total">$0.00</div>
+        </div>
+        <button class="primary-btn" onclick="goToScreen(2)" id="cart-btn" disabled>View Order</button>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="toast">
+        <div style="font-weight: 700; margin-bottom: 4px;" id="toast-title">Notification</div>
+        <div style="font-size: 14px; opacity: 0.9;" id="toast-body">Message</div>
+    </div>
+
+    <script>
+        // Data
+        const categories = {
+            hot: { name: 'Hot Drinks', icon: '☕', desc: 'Warm up with our signature brews', itemIcon: '☕' },
+            cold: { name: 'Cold Drinks', icon: '🧊', desc: 'Refreshingly bold and chilled', itemIcon: '🧊' },
+            bakes: { name: 'Fresh Bakes', icon: '🥐', desc: 'Baked fresh every morning', itemIcon: '🥐' },
+            breakfast: { name: 'Breakfast', icon: '🍳', desc: 'Start your day the bold way', itemIcon: '🍳' }
+        };
+        
+        const menuData = {
+            hot: [
+                { id: 'h1', name: 'Signature Latte', desc: 'Espresso with steamed oat milk & vanilla', price: 5.50 },
+                { id: 'h2', name: 'Cappuccino', desc: 'Double shot espresso with thick foam', price: 4.75 },
+                { id: 'h3', name: 'Flat White', desc: 'Silky microfoam over rich espresso', price: 5.00 },
+                { id: 'h4', name: 'Hot Chocolate', desc: 'Belgian cocoa with whipped cream', price: 4.50 },
+                { id: 'h5', name: 'Americano', desc: 'Double espresso with hot water', price: 3.75 },
+                { id: 'h6', name: 'Matcha Latte', desc: 'Ceremonial grade matcha with almond milk', price: 6.25 }
+            ],
+            cold: [
+                { id: 'c1', name: 'Cold Brew', desc: 'Slow-steeped for 20 hours, black or milk', price: 4.75 },
+                { id: 'c2', name: 'Iced Latte', desc: 'Espresso over ice with oat milk', price: 5.50 },
+                { id: 'c3', name: 'Iced Matcha', desc: 'Whisked matcha poured over ice', price: 6.00 },
+                { id: 'c4', name: 'KRUST Frappé', desc: 'Blended coffee with caramel drizzle', price: 6.50 },
+                { id: 'c5', name: 'House Lemonade', desc: 'Fresh-squeezed with mint & honey', price: 4.25 }
+            ],
+            bakes: [
+                { id: 'b1', name: 'Butter Croissant', desc: 'Freshly baked, flaky golden layers', price: 3.95 },
+                { id: 'b2', name: 'Blueberry Muffin', desc: 'Bursting with berries & streusel top', price: 4.25 },
+                { id: 'b3', name: 'Cinnamon Roll', desc: 'Warm swirl with cream cheese glaze', price: 4.75 },
+                { id: 'b4', name: 'Sourdough Toast', desc: 'Thick slice with sea salt butter', price: 3.50 },
+                { id: 'b5', name: 'Fudge Brownie', desc: 'Dark chocolate, walnuts, gooey center', price: 4.50 }
+            ],
+            breakfast: [
+                { id: 'br1', name: 'Avocado Toast', desc: 'Sourdough, smashed avo, chili flakes', price: 8.50 },
+                { id: 'br2', name: 'Egg & Cheese Muffin', desc: 'Fluffy egg, cheddar, house sauce', price: 6.75 },
+                { id: 'br3', name: 'Granola Bowl', desc: 'Greek yogurt, honey, seasonal berries', price: 7.25 },
+                { id: 'br4', name: 'Breakfast Burrito', desc: 'Scrambled egg, bacon, salsa, wrap', price: 8.95 }
+            ]
+        };
+        
+        // State
+        let cart = {};
+        let currentCategory = null;
+        let currentSpot = null;
+        let drivingInterval = null;
+        
+        function selectCategory(cat) {
+            currentCategory = cat;
+            const info = categories[cat];
+            
+            // Update header
+            document.getElementById('cat-icon').textContent = info.icon;
+            document.getElementById('cat-title').textContent = info.name;
+            document.getElementById('cat-desc').textContent = info.desc;
+            
+            // Show back button
+            document.getElementById('back-btn').classList.add('visible');
+            
+            // Render menu
+            renderMenu(cat);
+            
+            goToScreen(1);
+        }
+        
+        function renderMenu(cat) {
+            const container = document.getElementById('menu-items-container');
+            const items = menuData[cat];
+            const catInfo = categories[cat];
+            
+            container.innerHTML = '';
+            items.forEach(item => {
+                const qty = cart[item.id] ? cart[item.id].qty : 0;
+                const controlHtml = qty > 0 
+                    ? `<div class="qty-control">
+                        <button class="qty-btn" onclick="removeItem('${item.id}')">−</button>
+                        <span class="qty-num">${qty}</span>
+                        <button class="qty-btn" onclick="addItem('${item.id}', '${item.name}', ${item.price})">+</button>
+                       </div>`
+                    : `<button class="add-btn" onclick="addItem('${item.id}', '${item.name}', ${item.price})">+</button>`;
+                
+                container.innerHTML += `
+                    <div class="menu-item">
+                        <div class="item-icon">${catInfo.itemIcon}</div>
+                        <div class="item-info">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-desc">${item.desc}</div>
+                            <div class="item-price">$${item.price.toFixed(2)}</div>
+                        </div>
+                        <div id="ctrl-${item.id}">${controlHtml}</div>
+                    </div>
+                `;
+            });
+        }
+        
+        function goBackToCategories() {
+            document.getElementById('back-btn').classList.remove('visible');
+            goToScreen(0);
+        }
+        
+        function addItem(id, name, price) {
+            if (!cart[id]) cart[id] = { name, price, qty: 0 };
+            cart[id].qty++;
+            updateCartUI();
+            if (currentCategory) renderMenu(currentCategory);
+            showToast('Added to Order', `${name} added to your cart`);
+        }
+        
+        function removeItem(id) {
+            if (cart[id]) {
+                cart[id].qty--;
+                if (cart[id].qty <= 0) delete cart[id];
+                updateCartUI();
+                if (currentCategory) renderMenu(currentCategory);
+            }
+        }
+        
+        function updateCartUI() {
+            let count = 0, total = 0;
+            for (let id in cart) {
+                count += cart[id].qty;
+                total += cart[id].price * cart[id].qty;
+            }
+            
+            document.getElementById('cart-count').textContent = count + ' item' + (count !== 1 ? 's' : '');
+            document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+            document.getElementById('cart-btn').disabled = count === 0;
+            
+            // Cart screen
+            const cartItemsDiv = document.getElementById('cart-items');
+            if (count === 0) {
+                cartItemsDiv.innerHTML = '<p style="text-align:center;color:#64748b;padding:40px; font-weight:500;">Your cart is empty</p>';
+            } else {
+                cartItemsDiv.innerHTML = '';
+                for (let id in cart) {
+                    const item = cart[id];
+                    cartItemsDiv.innerHTML += `
+                        <div class="menu-item" style="margin-bottom: 12px;">
+                            <div class="item-info" style="flex: 1;">
+                                <div class="item-name">${item.name}</div>
+                                <div class="item-price" style="color:#1a53ff; font-weight:800;">$${item.price.toFixed(2)}</div>
+                            </div>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="removeItem('${id}')">−</button>
+                                <span class="qty-num">${item.qty}</span>
+                                <button class="qty-btn" onclick="addItem('${id}', '${item.name}', ${item.price})">+</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            
+            const subtotal = total;
+            const tax = subtotal * 0.08;
+            document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('tax').textContent = '$' + tax.toFixed(2);
+            document.getElementById('total').textContent = '$' + (subtotal + tax).toFixed(2);
+        }
+        
+        function goToScreen(n) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+            document.getElementById('screen-' + n).classList.add('active');
+            document.getElementById('dot-' + n).classList.add('active');
+            
+            const cartBar = document.getElementById('cart-bar');
+            if (n >= 2) {
+                cartBar.style.display = 'none';
+                document.getElementById('back-btn').classList.remove('visible');
+            } else {
+                cartBar.style.display = 'flex';
+                if (n === 1) document.getElementById('back-btn').classList.add('visible');
+                if (n === 0) document.getElementById('back-btn').classList.remove('visible');
+            }
+        }
+        
+        function placeOrder() {
+            goToScreen(3);
+            showToast('Order Placed!', 'KRUST is preparing your order now.');
+            startDrivingSimulation();
+        }
+        
+        function startDrivingSimulation() {
+            let progress = 0;
+            const car = document.getElementById('car');
+            const bar = document.getElementById('drive-progress');
+            const dist = document.getElementById('distance');
+            
+            drivingInterval = setInterval(() => {
+                progress += 2;
+                if (progress > 100) progress = 100;
+                
+                car.style.left = (20 + (progress * 0.6)) + '%';
+                bar.style.width = progress + '%';
+                
+                const miles = (2.4 * (1 - progress/100)).toFixed(1);
+                dist.textContent = miles + ' miles away';
+                
+                if (progress >= 100) {
+                    clearInterval(drivingInterval);
+                    showToast("You've Arrived!", "Tap 'I'm Here' when parked.");
+                }
+            }, 200);
+        }
+        
+        function simulateArrival() {
+            clearInterval(drivingInterval);
+            document.getElementById('car').style.left = '80%';
+            document.getElementById('drive-progress').style.width = '100%';
+            document.getElementById('distance').textContent = '0.0 miles away';
+            goToScreen(4);
+            showToast('Arrived!', 'Please select your parking spot.');
+        }
+        
+        function selectSpot(el, num) {
+            document.querySelectorAll('.spot').forEach(s => s.classList.remove('selected'));
+            el.classList.add('selected');
+            currentSpot = num;
+            document.getElementById('confirm-spot-btn').disabled = false;
+        }
+        
+        function confirmSpot() {
+            goToScreen(5);
+            document.getElementById('spot-display').textContent = 'Spot ' + currentSpot;
+            
+            let html = '';
+            for (let id in cart) {
+                html += `${cart[id].qty}x ${cart[id].name} — $${(cart[id].qty * cart[id].price).toFixed(2)}<br>`;
+            }
+            document.getElementById('final-order-items').innerHTML = html;
+            
+            showToast('Staff Notified', `Barista knows you're at Spot ${currentSpot}`);
+            
+            setTimeout(() => {
+                document.getElementById('status-icon').textContent = '☕';
+                document.getElementById('status-title').textContent = 'Order Ready';
+                document.getElementById('status-desc').textContent = 'Your order is packed and your barista is walking out now!';
+                showToast('Order Ready!', 'Your barista is heading to your car.');
+            }, 3000);
+            
+            setTimeout(() => {
+                document.getElementById('status-icon').textContent = '✅';
+                document.getElementById('status-title').textContent = 'Enjoy!';
+                document.getElementById('status-desc').textContent = 'Your order has been delivered. Have a great day!';
+                document.getElementById('t3').classList.remove('active');
+                document.getElementById('t3').classList.add('done');
+                document.getElementById('t4').classList.add('done');
+                document.getElementById('t4').querySelector('.t-dot').textContent = '✓';
+                showToast('Delivered!', 'Thanks for choosing KRUST.');
+            }, 6000);
+        }
+        
+        function showToast(title, body) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-body').textContent = body;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+        
+        // Init
+        updateCartUI();
+    </script>
+</body>
+</html>
